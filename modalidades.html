@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modalidades de Escalada</title>
+  <link rel="stylesheet" href="css/style-corrigido.css">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #181818;
+      color: #fff;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .modalidade-carousel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      background: #181818;
+      z-index: 2;
+    }
+    .carousel-slide {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      background: #fff;
+      border-radius: 2rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+      padding: 3rem 4vw;
+      gap: 3rem;
+      max-width: 1100px;
+      width: 90vw;
+      min-height: 60vh;
+    }
+    .carousel-img-grande {
+      width: 480px;
+      height: 380px;
+      object-fit: contain;
+      border-radius: 1.5rem;
+      background: #eee;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+      flex-shrink: 0;
+    }
+    .carousel-info {
+      flex: 1;
+      min-width: 260px;
+      color: #222;
+    }
+    .carousel-info h2 {
+      color: var(--primary-orange, #ff6600);
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+    .carousel-info ul {
+      font-size: 1.3rem;
+      color: #222;
+      line-height: 1.7;
+      padding-left: 1.2rem;
+    }
+    .carousel-btn {
+      background: var(--primary-orange, #ff6600);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 64px;
+      height: 64px;
+      font-size: 2.5rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      transition: background 0.2s;
+      z-index: 10;
+    }
+    .carousel-btn:focus {
+      outline: 2px solid var(--secondary-rust, #b34700);
+    }
+    @media (max-width: 900px) {
+      .carousel-slide { flex-direction: column; gap: 1.5rem; padding: 1.5rem 2vw; }
+      .carousel-img-grande { width: 90vw; height: 200px; }
+      .carousel-info h2 { font-size: 1.3rem; }
+      .carousel-info ul { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+    <div id="modalidade-carousel" class="modalidade-carousel">
+      <button class="carousel-btn" id="carousel-prev" aria-label="Anterior">&#8592;</button>
+      <div class="carousel-slide">
+        <img id="carousel-img" src="images/escalada_esportiva.jpg" alt="Escalada Esportiva" class="carousel-img-grande">
+        <div class="carousel-info">
+          <h2 id="carousel-title">🧗‍♂️ Escalada Esportiva</h2>
+          <ul id="carousel-desc">
+            <li><strong>Descrição:</strong> Feita em vias previamente equipadas com proteções fixas (chapeletas/parafusos).</li>
+            <li><strong>Ambiente:</strong> Rocha natural ou parede artificial.</li>
+            <li><strong>Foco:</strong> Técnica, força e resistência.</li>
+          </ul>
+        </div>
+      </div>
+      <button class="carousel-btn" id="carousel-next" aria-label="Próxima">&#8594;</button>
+    </div>
+    <div style="width:100vw;display:flex;justify-content:center;margin-top:2.5rem;">
+      <a href="index.html" style="background:var(--primary-orange,#ff6600);color:#fff;padding:1rem 2.2rem;border-radius:0.7rem;text-decoration:none;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,0.15);font-size:1.2rem;">&larr; Voltar ao site</a>
+    </div>
+  <script>
+    const modalidades = [
+      {
+        img: 'images/escalada_esportiva.jpg',
+        title: '🧗‍♂️ Escalada Esportiva',
+        desc: [
+          'Descrição: Feita em vias previamente equipadas com proteções fixas (chapeletas/parafusos).',
+          'Ambiente: Rocha natural ou parede artificial.',
+          'Foco: Técnica, força e resistência.'
+        ]
+      },
+      {
+        img: 'images/boulder.jpg',
+        title: '🧗‍♀️ Boulder (Bloco)',
+        desc: [
+          'Descrição: Escalada de blocos ou paredes baixas, sem o uso de corda.',
+          'Altura: Até ~5 metros.',
+          'Proteção: Colchões (crash pads).',
+          'Foco: Potência, técnica e movimentos intensos.'
+        ]
+      },
+      {
+        img: 'images/Escalada_tradicional.jpg',
+        title: '⛓️ Escalada Tradicional (Trad)',
+        desc: [
+          'Descrição: O escalador coloca as proteções (nuts, cams) durante a subida.',
+          'Ambiente: Natural (rochas).',
+          'Foco: Autossuficiência, planejamento e ética de mínimo impacto.'
+        ]
+      },
+      {
+        img: 'images/Escalada_artificial.jpg',
+        title: '🧩 Escalada Artificial (A0, A1...)',
+        desc: [
+          'Descrição: O escalador utiliza equipamentos (escadas de fita, grampos) para progredir, e não apenas o corpo.',
+          'Uso comum: Paredões grandes, vias de big wall.',
+          'Foco: Estratégia, paciência e domínio técnico de equipamentos.'
+        ]
+      },
+      {
+        img: 'images/Escalada_indoor.jpg',
+        title: '🧱 Escalada Indoor (Ginásio)',
+        desc: [
+          'Descrição: Feita em paredes artificiais com agarras de plástico.',
+          'Modalidades: Pode incluir boulder, via esportiva e top rope.',
+          'Foco: Treinamento técnico e físico, segurança.'
+        ]
+      },
+      {
+        img: 'images/Escalada_top.jpg',
+        title: '🪢 Top Rope',
+        desc: [
+          'Descrição: A corda já está passada por um ponto fixo no topo da via.',
+          'Uso comum: Iniciantes ou treinos.',
+          'Foco: Segurança máxima, técnica.'
+        ]
+      },
+      {
+        img: 'images/Escalada_gelo.jpg',
+        title: '🏔️ Escalada em Gelo',
+        desc: [
+          'Descrição: Escalada em cachoeiras congeladas ou paredes de gelo com uso de crampons e piolets.',
+          'Foco: Técnica específica e resistência ao frio.'
+        ]
+      },
+      {
+        img: 'images/escalada_mista.jpg',
+        title: '🧊 Escalada Mista',
+        desc: [
+          'Descrição: Combina escalada em rocha e gelo, usando equipamentos de gelo.',
+          'Foco: Versatilidade técnica e adaptabilidade.'
+        ]
+      },
+      {
+        img: 'images/big_wall.png',
+        title: '🧭 Big Wall',
+        desc: [
+          'Descrição: Escalada de grandes paredes (centenas de metros), podendo durar dias.',
+          'Técnicas: Tradicional, artificial e vivaque (acampar na parede).',
+          'Foco: Resistência, logística e experiência.'
+        ]
+      }
+    ];
+    let idx = 0;
+    const img = document.getElementById('carousel-img');
+    const title = document.getElementById('carousel-title');
+    const desc = document.getElementById('carousel-desc');
+    function renderCarousel(i) {
+      img.src = modalidades[i].img;
+      img.alt = modalidades[i].title;
+      title.textContent = modalidades[i].title;
+      desc.innerHTML = modalidades[i].desc.map(d => `<li>${d}</li>`).join('');
+    }
+    document.getElementById('carousel-prev').onclick = () => {
+      idx = (idx - 1 + modalidades.length) % modalidades.length;
+      renderCarousel(idx);
+    };
+    document.getElementById('carousel-next').onclick = () => {
+      idx = (idx + 1) % modalidades.length;
+      renderCarousel(idx);
+    };
+    // Responsivo: swipe para mobile
+    let startX = null;
+    img.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+    img.addEventListener('touchend', e => {
+      if (startX === null) return;
+      let endX = e.changedTouches[0].clientX;
+      if (endX - startX > 50) document.getElementById('carousel-prev').click();
+      if (startX - endX > 50) document.getElementById('carousel-next').click();
+      startX = null;
+    });
+  </script>
+</body>
+</html>
